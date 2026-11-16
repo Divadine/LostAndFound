@@ -1993,7 +1993,7 @@ class _DeletePostDialogState extends State<DeletePostDialog> {
       AppSnackBar.show(context: context, message: 'No internet connection', icon: Icons.wifi_off);
       return;
     }
-    print('CONFIRM DELETE CALLED — postId: ${widget.postId}, reason: ${widget.reason}');
+    // print('CONFIRM DELETE CALLED — postId: ${widget.postId}, reason: ${widget.reason}');
     setState(() => isDeleting = true);
     final response = await authController.deletePost(postId: widget.postId, reason: widget.reason);
 

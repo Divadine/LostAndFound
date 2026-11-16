@@ -139,7 +139,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
   NavigationDelegate _navigationDelegate() {
     if (widget.model.webViewType == WebViewType.feedback) {
-      print("Feedback");
+      // print("Feedback");
       return NavigationDelegate(
         onProgress: (val) {
           _progress = val;
@@ -147,7 +147,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
         },
       );
     }
-    print("Not Feedback");
+    // print("Not Feedback");
     return NavigationDelegate(
       onProgress: (val) {
         _progress = val;
@@ -162,23 +162,23 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
       onPageStarted: (url) {
         if (kDebugMode) {
-          print("Page started loading: $url");
+          // print("Page started loading: $url");
         }
         _progress = 0;
         connectionSink.add(true);
       },
       onPageFinished: (url) {
         if (kDebugMode) {
-          print("Page finished loading: $url");
+          // print("Page finished loading: $url");
         }
         _progress = 100;
         connectionSink.add(true);
       },
       onWebResourceError: (error) {
         if (kDebugMode) {
-          print(
-            "WebView Error: ${error.description} (Code: ${error.errorCode}, Type: ${error.errorType}) for URL: ${error.url}",
-          );
+          // print(
+          //   "WebView Error: ${error.description} (Code: ${error.errorCode}, Type: ${error.errorType}) for URL: ${error.url}",
+          // );
         }
         if (mounted) {
           _progress = 0;
@@ -187,7 +187,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
       },
       onUrlChange: (change) {
         if (kDebugMode) {
-          print("URL changed to: ${change.url}");
+          // print("URL changed to: ${change.url}");
         }
       },
     );
@@ -270,7 +270,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
   //       // }
   //
   //       if (kDebugMode) {
-  //         print("Blocking navigation for unsupported scheme: ${request.url}");
+  // //         print("Blocking navigation for unsupported scheme: ${request.url}");
   //       }
   //       return NavigationDecision.navigate;
   //     },
@@ -301,27 +301,27 @@ class _WebViewScreenState extends State<WebViewScreen> {
   //     //   }
   //     //
   //     //   if (kDebugMode) {
-  //     //     print("Blocking navigation for unsupported scheme: ${request.url}");
+  // //     //     print("Blocking navigation for unsupported scheme: ${request.url}");
   //     //   }
   //     //   return NavigationDecision.prevent;
   //     // },
   //     onPageStarted: (url) {
   //       if (kDebugMode) {
-  //         print("Page started loading: $url");
+  // //         print("Page started loading: $url");
   //       }
   //       _progress = 0;
   //       connectionSink.add(true);
   //     },
   //     onPageFinished: (url) {
   //       if (kDebugMode) {
-  //         print("Page finished loading: $url");
+  // //         print("Page finished loading: $url");
   //       }
   //       _progress = 100;
   //       connectionSink.add(true);
   //     },
   //     onWebResourceError: (error) {
   //       if (kDebugMode) {
-  //         print(
+  // //         print(
   //           "WebView Error: ${error.description} (Code: ${error.errorCode}, Type: ${error.errorType}) for URL: ${error.url}",
   //         );
   //       }
@@ -332,7 +332,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
   //     },
   //     onUrlChange: (change) {
   //       if (kDebugMode) {
-  //         print("URL changed to: ${change.url}");
+  // //         print("URL changed to: ${change.url}");
   //       }
   //     },
   //   );
@@ -480,7 +480,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
     url += 'theme_mode=$_themeMode&';
     url += 'is_develop_or_prod=$_isDevOrProd&';
     url += 'wid';
-    print(url);
+    // print(url);
     return url;
   }
 
@@ -499,7 +499,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
     url += 'language=$_language&';
     url += 'country_code=$_countryCode&';
     url += 'is_develop_or_prod=$_isDevOrProd';
-    print(url);
+    // print(url);
     return url;
   }
 }

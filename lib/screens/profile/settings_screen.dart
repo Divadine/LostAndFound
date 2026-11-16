@@ -25,6 +25,7 @@ import 'package:lost_and_found/utils/app_ui_helper.dart';
 import 'package:lost_and_found/utils/app_urls.dart';
 import 'package:lost_and_found/utils/app_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -91,6 +92,26 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
     _connectivitySub?.cancel();
     super.dispose();
   }
+
+  Future<void> shareApp() async {
+    final String appLink =
+        AppUrls.rateUs;
+
+    final String content = '''
+Lost something or found something? Let Findora bring it back together!
+Lost something or found someone else's item?
+Share Findora today and help turn lost into found. Download now!
+$appLink
+''';
+
+    await SharePlus.instance.share(
+      ShareParams(
+        text: content,
+        title: 'Findora',
+      ),
+    );
+  }
+
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -285,7 +306,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                       children: [
                         buildSettingTile(
                           image: AssetImages.bell,
-                          title: 'notifications',
+                          title: 'Notifications',
                           trailingIcon: Transform.scale(
                             scale: 0.8,
                             child: Switch(
@@ -295,7 +316,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                               activeColor: AppColors.white,
                               activeTrackColor: AppColors.primaryColor,
                               inactiveThumbColor: AppColors.grey,
-                              // inactiveTrackColor: Colors.grey.shade300,
+                              // inactiveTrackCol or: Colors.grey.shade300,
                               value: isEnable,
                               // onChanged: (e) {
                               //   isEnable = !isEnable;
@@ -518,6 +539,18 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
                           },
                         ),
                         Divider(),
+
+                        buildSettingTile(
+                          image: AssetImages.shareApp,
+                          title: 'Share App',
+                          // trailingIcon: AppIconWidget(
+                          //   assetPath: AssetImages.iosForward,
+                          // ),
+                          onTap: () {
+                            shareApp();
+                          },
+                        ),
+                        Divider(),
                         buildSettingTile(
                           image: AssetImages.deleteAccount,
                           title: 'Delete Account',
@@ -562,7 +595,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   Widget buildSettingTile({
     required String image,
     required String title,
-    required Widget trailingIcon,
+     Widget? trailingIcon,
     required void Function() onTap,
   }) {
     return GestureDetector(
@@ -583,7 +616,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               fontWeight: FontWeight.w500,
             ),
             Spacer(),
-            trailingIcon,
+            trailingIcon ?? AppIconWidget(assetPath: AssetImages.iosForward),
           ],
         ).pad(),
       ),

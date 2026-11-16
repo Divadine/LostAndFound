@@ -871,9 +871,6 @@ class AuthRepository {
       ApiEndPoints.createReport,
       data: body, // NEW
     );
-
-    print('[Report] status=${response.status}, message=${response.message}, data=${response.data}');
-
     return response;
   }
 
@@ -942,11 +939,6 @@ class AuthRepository {
         'name': name,
       },
     );
-
-    print(
-      '[CreateRequest] status=${response.status}, message=${response.message}, data=${response.data}',
-    );
-
     return response;
   }
 }

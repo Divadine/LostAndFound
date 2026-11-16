@@ -211,13 +211,13 @@ class PlacesService {
         'key': _apiKey,
       },
     );
-    print("URL: $uri");
+    // print("URL: $uri");
     try {
       final res = await http.get(uri);
       if (res.statusCode != 200) return [];
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final results = data['results'] as List<dynamic>? ?? [];
-      print("RESPONSE: $results");
+      // print("RESPONSE: $results");
 
       return results
           .map((e) => NearbyPlace.fromJson(e as Map<String, dynamic>))

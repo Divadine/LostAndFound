@@ -75,13 +75,6 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
   void initState() {
     super.initState();
 
-    debugPrint('========== AVAILABLE MATCHING INIT ==========');
-    debugPrint('widget.postId   : ${widget.postId}');
-    debugPrint('widget.postUid  : ${widget.postUid}');
-    debugPrint('widget.isFound  : ${widget.isFound}');
-    debugPrint('widget.status   : ${widget.status}');
-    debugPrint('widget.isReceived : ${widget.isReceived}');
-    debugPrint('==============================================');
     _initConnectivityListener();
     _fetchMatches();
   }
@@ -121,27 +114,13 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
     if (!mounted) return;
 
     if (response.isSuccess && response.data != null) {
-      debugPrint('========== GET POST MATCHES DEBUG ==========');
-      debugPrint('Requested postId : ${widget.postId}');
-      debugPrint('matchingCount    : ${response.data!.matchingCount}');
-      debugPrint('matches.length   : ${response.data!.matches.length}');
 
-      for (final match in response.data!.matches) {
-        debugPrint('----- MATCH -----');
-        debugPrint('postId          : ${match.postId}');
-        debugPrint('postUid         : ${match.postUid}');
-        debugPrint('userId          : ${match.userId}');
-        debugPrint('userUid         : ${match.userUid}');
-        debugPrint('posterName      : ${match.posterName}');
-        debugPrint('posterAvatar    : ${match.posterAvatar}');
-        debugPrint('name            : ${match.name}');
-        debugPrint('description     : ${match.description}');
-        debugPrint('postImages      : ${match.postImages}');
-        debugPrint('matchPercentage : ${match.matchPercentage}');
-        debugPrint('status          : ${match.status}');
-      }
 
-      debugPrint('============================================');
+      // for (final match in response.data!.matches) {
+      //
+      // }
+
+
 
       setState(() {
         matches = response.data!.matches;
@@ -158,12 +137,10 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
        if (widget.status == 2 || widget.isReceived) {
       //if (postSummary?.status == 2 || widget.isReceived) {
         if (postSummary != null && postSummary!.handoverType == 0) {
-          debugPrint('[HandoverFallback] handover_info missing in Match API for postId=${widget.postId}. Trying viewEnquiry...');
           final enqResp = await authController.viewEnquiry(postId: widget.postId);
           if (enqResp.isSuccess && enqResp.data != null) {
             final enqPost = enqResp.data!.post;
             if (enqPost != null && enqPost.handoverType != 0) {
-              debugPrint('[HandoverFallback] Found handover info in viewEnquiry API!');
               if (mounted) {
                 setState(() {
                   postSummary = MatchedPostSummary(
@@ -198,8 +175,7 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
         matchesErrorMessage = response.message.isNotEmpty ? response.message : 'Failed to fetch matches';
         isLoadingMatches = false;
       });
-      debugPrint('[CLOSED CHECK] post_status=${postSummary?.status} '
-          'handoverType=${postSummary?.handoverType} widget.status=${widget.status}');
+
     }
   }
 
@@ -221,15 +197,6 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
     final isMatchClosed = match.status == 2;
     final shouldHideEnquiry = isMainPostClosed || isMatchClosed;
 
-    debugPrint('========== MATCH TAP DEBUG ==========');
-    debugPrint('match.postId       : ${match.postId}');
-    debugPrint('match.userId       : ${match.userId}');
-    debugPrint('match.posterName   : ${match.posterName}');
-    debugPrint('widget.postId (original) : ${widget.postId}');
-    debugPrint('isMainPostClosed   : $isMainPostClosed');
-    debugPrint('isMatchClosed      : $isMatchClosed');
-    debugPrint('shouldHideEnquiry  : $shouldHideEnquiry');
-    debugPrint('=====================================');
 
     AppRoutes.pushNamed(
       AppRoutes.lostItemsDetailsScreen,
@@ -268,8 +235,7 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
         }
       }
       winnerMatch ??= matches.isNotEmpty ? matches.first : null;
-      debugPrint('[WinnerMatch] isClosed=$isClosed isReceived=${widget.isReceived} '
-          'matches=${matches.length} winnerMatch=${winnerMatch?.posterName ?? "NULL"}');
+
     }
 
     final winnerName = (postSummary != null && postSummary!.stationName.isNotEmpty)
@@ -423,24 +389,6 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
 
                   final matchPercentage = postSummary?.handoverMatchPercentage ?? winnerMatch?.matchPercentage;
 
-                  debugPrint('========== HANDOVER ACTOR ==========');
-                  debugPrint('userUid: $actorUid');
-                  debugPrint('name: $actorName');
-                  debugPrint('avatar: $actorAvatar');
-                  debugPrint('=====================================');
-
-                  debugPrint('========== HANDOVER DATA ============');
-                  debugPrint('description: $handoverDesc');
-                  debugPrint('images: $handoverImgs');
-                  debugPrint('date: ${postSummary?.handoverDate}');
-                  debugPrint('handoverType: $hType');
-                  debugPrint('=====================================');
-
-                  debugPrint('========== MATCH DATA ===============');
-                  debugPrint('winnerMatch.matchPercentage: ${winnerMatch?.matchPercentage}');
-                  debugPrint('postSummary.handoverMatchPercentage: ${postSummary?.handoverMatchPercentage}');
-                  debugPrint('matchPercentage resolved: $matchPercentage');
-                  debugPrint('=====================================');
 
                   AppUiHelper.showBottomSheet(
                     showHandle: false,
@@ -501,11 +449,6 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
 
                       final matchPercentage = postSummary?.handoverMatchPercentage ?? winnerMatch?.matchPercentage;
 
-                      debugPrint('========== HANDOVER ACTOR (isReceived) ==========');
-                      debugPrint('userUid: $actorUid');
-                      debugPrint('name: $actorName');
-                      debugPrint('avatar: $actorAvatar');
-                      debugPrint('=================================================');
 
                       AppUiHelper.showBottomSheet(
                         showHandle: false,
@@ -545,9 +488,6 @@ class _AvailableMatchingScreenState extends State<AvailableMatchingScreen> {
                             AppButton(
                               title: widget.isFound ? 'Hand Over' : 'Receive',
                               onTap: () {
-                                debugPrint('[Handover] Opening ReceiveHandoverSheet from AvailableMatching');
-                                debugPrint('[Handover] postId: ${widget.postId}');
-                                debugPrint('[Handover] categoryId passed: ${widget.categoryId}');
 
                                 AppUiHelper.showBottomSheet(
                                   context: context,

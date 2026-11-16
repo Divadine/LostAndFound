@@ -199,13 +199,13 @@ class SingleMatchModel {
         data['video_url']?.toString() ??
         data['post_video']?.toString();
 
-    // 5. Finalize the model with unwrapped data
-    if (foundImage == null || foundImage.isEmpty) {
-      print('DEBUG: SingleMatchModel - No image found in keys: ${data.keys.toList()}');
-      if (data['post'] is Map) {
-        print('DEBUG: SingleMatchModel - Keys in nested post: ${(data['post'] as Map).keys.toList()}');
-      }
-    }
+    // // 5. Finalize the model with unwrapped data
+    // if (foundImage == null || foundImage.isEmpty) {
+    //
+    //   if (data['post'] is Map) {
+    //
+    //   }
+    // }
 
     String? foundName = data['poster_name']?.toString() ??
         data['user_name']?.toString() ??

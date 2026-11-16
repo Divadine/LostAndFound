@@ -98,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen>
         _latestNotificationId = maxId;
 
         final lastSeenId = AppPreferences.getLastSeenNotificationId(userId);
-        debugPrint('[NOTIF] maxId=$maxId lastSeenId=$lastSeenId');
+
 
         setState(() {
           _hasUnreadNotification = maxId > lastSeenId;
@@ -361,7 +361,7 @@ class _HomeScreenState extends State<HomeScreen>
         isLoadingLost = false;
         isMoreLoadingLost = false;
       });
-      debugPrint('Lost posts error: $e');
+
     }
   }
 
@@ -443,7 +443,7 @@ class _HomeScreenState extends State<HomeScreen>
         isLoadingFound = false;
         isMoreLoadingFound = false;
       });
-      debugPrint('Found posts error: $e');
+
     }
   }
 
@@ -894,7 +894,7 @@ class _HomeScreenState extends State<HomeScreen>
 
                         children: [
                           const AppText(
-                            text: 'Lost & Found',
+                            text: 'Findora',
                             color: AppColors.white,
                             fontSize: 20,
                             fontWeight: FontWeight.w600,

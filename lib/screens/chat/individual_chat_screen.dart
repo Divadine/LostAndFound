@@ -683,26 +683,16 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
     final receiverId = int.tryParse(receiverStr);
 
     if (receiverId == null || receiverId == 0) {
-      print(
-        '[FCM] Notification receiver: Invalid receiver ID: "$receiverStr"',
-      );
+      // print(
+      //   '[FCM] Notification receiver: Invalid receiver ID: "$receiverStr"',
+      // );
       return;
     }
 
-    debugPrint(
-      '[FCM] Notification receiver: $receiverId | sender: ${widget.currentUserId} | preview: ${preview ?? ''}',
-    );
 
     try {
       final notificationResponse = await _authController.sendNotification(
         userId: receiverId,
-      );
-
-      debugPrint(
-        '[Chat Notification] receiver=$receiverId, '
-        'sender=${widget.currentUserId}, '
-        'preview=${preview ?? ''}, '
-        'response=${notificationResponse.message}',
       );
     } catch (e) {
       debugPrint('[Chat Notification] ERROR: $e');
@@ -1137,7 +1127,7 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
         name: myName,
       );
     } catch (e) {
-      print('[CreateRequest] ERROR: $e');
+      // print('[CreateRequest] ERROR: $e');
     }
   }
 
@@ -1763,6 +1753,15 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
         // ============================================================
 
         final docs = snapshot.data!.docs.where((doc) {
+
+          print('Document ID: ${doc.id}');
+          print('Timestamp: ${doc.data()['timestamp']}');
+            print('Document ID: ${doc.id}');
+            print('Complete Data: ${doc.data()}');
+
+          // print('From cache: ${snapshot.metadata.isFromCache}');
+
+
           final data = doc.data();
           final createdAt = data['createdAt'];
           if (_clearedAt != null && createdAt is Timestamp) {
@@ -1992,12 +1991,14 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
   ) {
     final entries = <_ChatListEntry>[];
 
-    DateTime? lastDate;
-
-    for (final doc in docs) {
+    DateTime? lastDate;for (final doc in docs) {
       final data = doc.data();
 
-      final timestamp = data['createdAt'];
+      if (doc.id == 'itemCard') {
+        entries.add(_ChatListEntry.message(doc));
+        continue;
+      }
+      final timestamp = data['createdAt'] ?? data['timestamp'];
 
       DateTime? messageDate;
 
@@ -2012,8 +2013,11 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
           messageDate.day,
         );
 
-        if (lastDate == null || dayOnly != lastDate) {
-          entries.add(_ChatListEntry.header(_dateLabel(dayOnly)));
+        if (lastDate == null ||
+            !DateUtils.isSameDay(dayOnly, lastDate)) {
+          entries.add(
+            _ChatListEntry.header(_dateLabel(dayOnly)),
+          );
 
           lastDate = dayOnly;
         }
@@ -2021,6 +2025,36 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
 
       entries.add(_ChatListEntry.message(doc));
     }
+
+
+    //
+    // for (final doc in docs) {
+    //   final data = doc.data();
+    //
+    //   final timestamp = data['createdAt'];
+    //
+    //   DateTime? messageDate;
+    //
+    //   if (timestamp is Timestamp) {
+    //     messageDate = timestamp.toDate();
+    //   }
+    //
+    //   if (messageDate != null) {
+    //     final dayOnly = DateTime(
+    //       messageDate.year,
+    //       messageDate.month,
+    //       messageDate.day,
+    //     );
+    //
+    //     if (lastDate == null || !(DateUtils.isSameDay(dayOnly, lastDate))) {
+    //       entries.add(_ChatListEntry.header(_dateLabel(dayOnly)));
+    //
+    //       lastDate = dayOnly;
+    //     }
+    //   }
+    //
+    //   entries.add(_ChatListEntry.message(doc));
+    // }
 
     return entries;
   }
@@ -2032,11 +2066,11 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
 
     final yesterday = today.subtract(const Duration(days: 1));
 
-    if (date == today) {
+    if (DateUtils.isSameDay(date, today)) {
       return 'Today';
     }
 
-    if (date == yesterday) {
+    if (DateUtils.isSameDay(date, yesterday)) {
       return 'Yesterday';
     }
 

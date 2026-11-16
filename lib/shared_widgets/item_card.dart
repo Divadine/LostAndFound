@@ -191,7 +191,7 @@ Widget build(BuildContext context) {
                           color: AppColors.primaryColor,
                         ),
                       ),
-                    Spacer(),
+                   const Expanded(child: SizedBox()),
                     // if (percentageMatch != null)
                     //   MatchBadge(percentage: percentageMatch!),
                     if (percentageMatch != null) ...[
@@ -320,7 +320,7 @@ Widget build(BuildContext context) {
                         ],
                         onSelected: (value) {
                           if (value == 'delete') {
-                            print('DELETE TAPPED — postIntId: $postIntId');
+                            // print('DELETE TAPPED — postIntId: $postIntId');
                             AppDialogue.showPopup(
                               context: context,
                               content: SizedBox(

@@ -9,9 +9,9 @@ class AddressControllers {
 
   Future<PinCodeDetailsModel?> getAddressByPincode(String pincode) async {
     final response = await authRepository.getAddressByPinCode( pinCode: pincode);
-    print('!!!!!!!!!!@@@@@@@@@@#################  $response');
+
     if (response.status == 1) {
-      print('@@@@@@@@@@@@@@@@@@@@@@------------>.   response data ${response.data}');
+
       return response.data;
     }
     return null;

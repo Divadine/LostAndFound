@@ -20,17 +20,17 @@ Future<void> firebaseMessagingBackgroundHandler(
   /// the background isolate.
   await Firebase.initializeApp();
 
-  print('======================================');
-  print('BACKGROUND FCM MESSAGE RECEIVED');
-  print('Message ID: ${message.messageId}');
-  print(
-    'Title: ${message.notification?.title}',
-  );
-  print(
-    'Body: ${message.notification?.body}',
-  );
-  print('Data: ${message.data}');
-  print('======================================');
+  // print('======================================');
+  // print('BACKGROUND FCM MESSAGE RECEIVED');
+  // print('Message ID: ${message.messageId}');
+  // print(
+  //   'Title: ${message.notification?.title}',
+  // );
+  // print(
+  //   'Body: ${message.notification?.body}',
+  // );
+  // print('Data: ${message.data}');
+  // print('======================================');
 }
 Future<void> main() async {
   //WidgetsFlutterBinding.ensureInitialized();

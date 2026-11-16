@@ -97,7 +97,6 @@ class ApiClient {
       // NEW: backend req.header("auth-token") padikkum
       if (addToken) { // NEW
         final token = await AppPreferences.getToken(); // NEW
-        print('// DEBUG: TOKEN => $token | PATH => $path'); // DEBUG // NEW
         if (token != null && token.isNotEmpty) { // NEW
           headers["auth-token"] = token; // NEW
         } // NEW

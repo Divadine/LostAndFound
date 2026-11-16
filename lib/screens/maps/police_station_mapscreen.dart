@@ -280,21 +280,6 @@ class _PoliceStationMapScreenState extends State<PoliceStationMapScreen> {
         '===========================================',
       );
 
-      debugPrint(
-        '[PoliceStation] SEARCH/REFERENCE LOCATION',
-      );
-
-      debugPrint(
-        '[PoliceStation] latitude = $lat',
-      );
-
-      debugPrint(
-        '[PoliceStation] longitude = $lng',
-      );
-
-      debugPrint(
-        '[PoliceStation] radius = 15 km',
-      );
 
       final response =
       await _authController

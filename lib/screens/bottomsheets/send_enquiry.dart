@@ -165,13 +165,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
 
     _checkIfAlreadyEnquired();
 
-    print('[SendEnquiry] INIT');
-    print('[SendEnquiry] currentUserName (sender/lost person): "$currentUserName"');
-    print('[SendEnquiry] otherUserId: ${widget.otherUserId}');
-    print('[SendEnquiry] otherUserName: ${widget.otherUserName}');
-    print('[SendEnquiry] otherUserPhone: "${widget.otherUserPhone}"');
-    print('[SendEnquiry] matchedPostId: ${widget.matchedPostId}');
-    print('[SendEnquiry] PostId: ${widget.postId}');
   }
 
   Future<void> _checkIfAlreadyEnquired() async {
@@ -196,7 +189,7 @@ class _SendEnquiryState extends State<SendEnquiry> {
         }
       }
     } catch (e) {
-      print('[SendEnquiry] Error checking existing room: $e');
+      // print('[SendEnquiry] Error checking existing room: $e');
     }
   }
 
@@ -367,7 +360,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
         matchedPostId: widget.matchedPostId,
       );
 
-      print('[SendEnquiry] Checking for existing room: $roomIdCheck');
       final existingRoom = await ChatService.getRoom(roomIdCheck);
 
       if (existingRoom != null) {
@@ -409,33 +401,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
       // DEBUG
       // ==========================================================
 
-      print(
-        '==================================================',
-      );
-
-      print(
-        '[SendEnquiry] START',
-      );
-
-      print(
-        '[SendEnquiry] currentUserId: $currentUserId',
-      );
-
-      print(
-        '[SendEnquiry] otherUserId: $otherUserId',
-      );
-
-      print(
-        '[SendEnquiry] postId: ${widget.postId}',
-      );
-
-      print(
-        '[SendEnquiry] matchedPostId: ${widget.matchedPostId}',
-      );
-
-      print(
-        '[SendEnquiry] otherUserPhone: "${widget.otherUserPhone}"',
-      );
 
       // ==========================================================
       // RESOLVE CURRENT USER'S NAME
@@ -454,9 +419,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
       // CREATE ENQUIRY IN API
       // ==========================================================
 
-      print(
-        '[SendEnquiry] Creating enquiry API...',
-      );
 
       final response =
       await authController.createEnquiry(
@@ -467,8 +429,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
         description:
         descriptionController.text.trim(),
       );
-      print('-------------------------------------------------');
-      print('enquiry....##########################$response');
 
       if (!mounted) {
         return;
@@ -501,9 +461,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
       }
 
 
-      print(
-        '[SendEnquiry] Enquiry API SUCCESS',
-      );
 
       if (mounted) {
         setState(() {
@@ -534,9 +491,7 @@ class _SendEnquiryState extends State<SendEnquiry> {
       //
       // ==========================================================
 
-      print(
-        '[Chat] Creating Firestore room...',
-      );
+
 
       final roomId =
       await ChatService.getOrCreateChatRoom(
@@ -573,9 +528,7 @@ class _SendEnquiryState extends State<SendEnquiry> {
         description: descriptionController.text.trim(),
       );
 
-      print(
-        '[Chat] Room created/found: $roomId',
-      );
+
 
       // ==========================================================
       // IMPORTANT
@@ -589,9 +542,7 @@ class _SendEnquiryState extends State<SendEnquiry> {
       // Contact request must remain "none".
       // ==========================================================
 
-      print(
-        '[Chat] Contact request NOT sent automatically.',
-      );
+
 
       // ==========================================================
       // STEP 3
@@ -603,9 +554,7 @@ class _SendEnquiryState extends State<SendEnquiry> {
       descriptionController.text.trim();
 
       if (description.isNotEmpty) {
-        print(
-          '[Chat] Sending initial enquiry message...',
-        );
+
 
         await ChatService.sendMessage(
           roomId: roomId,
@@ -613,9 +562,7 @@ class _SendEnquiryState extends State<SendEnquiry> {
           message: description,
         );
 
-        print(
-          '[Chat] Initial enquiry message sent.',
-        );
+
 
         // Note: Do not call authController.sendNotification() here.
         // authController.createEnquiry() on the backend already triggers the "New Enquiry" notification.
@@ -645,9 +592,6 @@ class _SendEnquiryState extends State<SendEnquiry> {
       // OPEN CHAT
       // ==========================================================
 
-      print(
-        '[Chat] Opening room: $roomId',
-      );
 
       AppRoutes.pushNamed(
         AppRoutes.individualChatScreen,
@@ -692,21 +636,14 @@ class _SendEnquiryState extends State<SendEnquiry> {
         },
       );
 
-      print(
-        '[SendEnquiry] COMPLETE',
-      );
-
-      print(
-        '==================================================',
-      );
     } catch (e, stackTrace) {
-      print(
-        '[SendEnquiry] ERROR: $e',
-      );
-
-      print(
-        '[SendEnquiry] STACK TRACE: $stackTrace',
-      );
+      // print(
+      //   '[SendEnquiry] ERROR: $e',
+      // );
+      //
+      // print(
+      //   '[SendEnquiry] STACK TRACE: $stackTrace',
+      // );
 
       if (!mounted) {
         return;

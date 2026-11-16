@@ -188,8 +188,7 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
       matchedPostId: widget.originalPostId,
     );
 
-    debugPrint('[EnquiryCheck] currentUserId=$currentUserId otherUserId=$otherUserId');
-    debugPrint('[EnquiryCheck] roomId=$roomId');
+
 
     final room = await ChatService.getRoom(roomId);
 
@@ -221,12 +220,6 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
         existingRoomId = null;
       });
     }
-
-    debugPrint('========== GET SINGLE MATCH CALL ==========');
-    debugPrint('widget.postId (match/target postId) : ${widget.postId}');
-    debugPrint('widget.userId (match/target userId)  : ${widget.userId}');
-    debugPrint('widget.originalPostId (my own post)  : ${widget.originalPostId}');
-    debugPrint('current logged-in userId             : ${AppPreferences.getUserId()}');
     try {
       final response = await authController.getSingleMatch(
         postId: widget.postId,
@@ -246,7 +239,6 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
         // For Jewellery & Valuables or closed posts, we fetch /Match/post/{postId} (PostMatchesModel)
         // to populate handover_info and match details.
         if (isJewelleryCategory || fetchedPost.status == 2 || fetchedPost.handoverType != 0 || widget.hideEnquiryButton || widget.isUserPost) {
-          debugPrint('[DetailsScreen] Fetching PostMatches for Jewellery/Closed post ID: ${widget.postId}');
           final postMatchesResp = await authController.getPostMatches(postId: widget.postId);
           if (postMatchesResp.isSuccess && postMatchesResp.data != null) {
             final summary = postMatchesResp.data!.post;
@@ -292,18 +284,6 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
               handoverAvatar: summary.handoverAvatar.isNotEmpty ? summary.handoverAvatar : fetchedPost.handoverAvatar,
             );
 
-            debugPrint('========== MERGED JEWELLERY/HANDOVER DATA ==========');
-            debugPrint('postId            : ${widget.postId}');
-            debugPrint('handoverType      : ${fetchedPost.handoverType}');
-            debugPrint('handoverName      : ${fetchedPost.handoverName}');
-            debugPrint('stationName       : ${fetchedPost.stationName}');
-            debugPrint('stationAddress    : ${fetchedPost.stationAddress}');
-            debugPrint('handoverDesc      : ${fetchedPost.handoverDescription}');
-            debugPrint('handoverCodeId    : ${fetchedPost.handoverCodeId}');
-            debugPrint('handoverImg       : ${fetchedPost.handoverImg}');
-            debugPrint('handoverDate      : ${fetchedPost.handoverDate}');
-            debugPrint('matchPercentage   : ${fetchedPost.handoverMatchPercentage}');
-            debugPrint('====================================================');
           }
         }
 
@@ -312,42 +292,10 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
           isLoading = false;
         });
 
-        debugPrint('========== NAME/ID DEBUG ==========');
-        debugPrint('post.userId        : ${postDetails?.userId}');
-        debugPrint('post.postType      : ${postDetails?.postType}');
-        debugPrint('post.posterName    : ${postDetails?.posterName}');
-        debugPrint('post.finderName    : ${postDetails?.finderName}');
-        debugPrint('post.ownerName     : ${postDetails?.ownerName}');
-        debugPrint('_posterName getter : $_posterName');
-        debugPrint('My current userId  : ${AppPreferences.getUserId()}');
-        debugPrint('My current userName: ${AppPreferences.getUserName()}');
-        debugPrint('====================================');
 
         // ========================================================
         // IMAGE DEBUG
         // ========================================================
-
-        debugPrint('========================================');
-        debugPrint('         POST DETAILS DEBUG');
-        debugPrint('========================================');
-
-        debugPrint('Post ID       : ${postDetails?.id}');
-        debugPrint('User ID       : ${postDetails?.userId}');
-        debugPrint('Item Name     : ${postDetails?.itemName}');
-
-        debugPrint('----------------------------------------');
-
-        debugPrint('RAW IMAGE URL : ${postDetails?.imageUrl}');
-        debugPrint('FINAL IMAGE   : $_itemImageUrl');
-
-        debugPrint('----------------------------------------');
-
-        debugPrint('Location      : ${postDetails?.location}');
-        debugPrint('Description   : ${postDetails?.description}');
-        debugPrint('Audio URL     : ${postDetails?.audioUrl}');
-        debugPrint('Video URL     : ${postDetails?.videoUrl}');
-
-        debugPrint('========================================');
 
         await _checkEnquiryStatus();
       } else {
@@ -361,8 +309,6 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-
-      debugPrint('ERROR FETCHING POST DETAILS: $e');
 
       setState(() {
         errorMessage = 'Something went wrong. Please try again.';
@@ -880,39 +826,39 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
                         ? post.handoverImg.map((img) => _getMediaUrl(img)).toList()
                         : (_itemImageUrl.isNotEmpty ? [_itemImageUrl] : []));
 
-                if (isOwnerType) {
-                  debugPrint('========== HANDOVER ACTOR ==========');
-                  debugPrint('userId: ${post.userId}');
-                  debugPrint('userUid: $finalUserId');
-                  debugPrint('name: $finalName');
-                  debugPrint('=====================================');
-
-                  debugPrint('========== HANDOVER DATA ============');
-                  debugPrint('description: $finalDesc');
-                  debugPrint('images: $finalPhotos');
-                  debugPrint('date: ${post.handoverDate}');
-                  debugPrint('handoverType: ${post.handoverType}');
-                  debugPrint('=====================================');
-
-                  debugPrint('========== MATCH DATA ===============');
-                  debugPrint('matchedPostId: ${post.id}');
-                  debugPrint('matchedUserId: ${post.userId}');
-                  debugPrint('posterName: ${post.posterName}');
-                  debugPrint('posterUserUid: ${post.handoverUserUid}');
-                  debugPrint('matchPercentage: ${widget.percentageMatch ?? post.handoverMatchPercentage}');
-                  debugPrint('=====================================');
-
-                  debugPrint('========== RECEIVED DETAILS =========');
-                  debugPrint('type: $type');
-                  debugPrint('name: $finalName');
-                  debugPrint('userId: $finalUserId');
-                  debugPrint('description: $finalDesc');
-                  debugPrint('images: $finalPhotos');
-                  debugPrint('date: ${post.handoverDate}');
-                  debugPrint('matchPercentage: ${widget.percentageMatch ?? post.handoverMatchPercentage}');
-                  debugPrint('=====================================');
-                  debugPrint('SOURCE: actor name and UID resolved from posterName/postUid. Handover description, images, and date from Handover record.');
-                }
+                // if (isOwnerType) {
+                //   debugPrint('========== HANDOVER ACTOR ==========');
+                //   debugPrint('userId: ${post.userId}');
+                //   debugPrint('userUid: $finalUserId');
+                //   debugPrint('name: $finalName');
+                //   debugPrint('=====================================');
+                //
+                //   debugPrint('========== HANDOVER DATA ============');
+                //   debugPrint('description: $finalDesc');
+                //   debugPrint('images: $finalPhotos');
+                //   debugPrint('date: ${post.handoverDate}');
+                //   debugPrint('handoverType: ${post.handoverType}');
+                //   debugPrint('=====================================');
+                //
+                //   debugPrint('========== MATCH DATA ===============');
+                //   debugPrint('matchedPostId: ${post.id}');
+                //   debugPrint('matchedUserId: ${post.userId}');
+                //   debugPrint('posterName: ${post.posterName}');
+                //   debugPrint('posterUserUid: ${post.handoverUserUid}');
+                //   debugPrint('matchPercentage: ${widget.percentageMatch ?? post.handoverMatchPercentage}');
+                //   debugPrint('=====================================');
+                //
+                //   debugPrint('========== RECEIVED DETAILS =========');
+                //   debugPrint('type: $type');
+                //   debugPrint('name: $finalName');
+                //   debugPrint('userId: $finalUserId');
+                //   debugPrint('description: $finalDesc');
+                //   debugPrint('images: $finalPhotos');
+                //   debugPrint('date: ${post.handoverDate}');
+                //   debugPrint('matchPercentage: ${widget.percentageMatch ?? post.handoverMatchPercentage}');
+                //   debugPrint('=====================================');
+                //   debugPrint('SOURCE: actor name and UID resolved from posterName/postUid. Handover description, images, and date from Handover record.');
+                // }
 
                 AppUiHelper.showBottomSheet(
                   context: context,
@@ -967,10 +913,7 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
                 ? null
                 : () async {
               if (widget.isUserPost) {
-                debugPrint('[Handover] Opening ReceiveHandoverSheet from DetailsScreen');
-                debugPrint('[Handover] postId: ${post.id}');
-                debugPrint('[Handover] categoryId passed: ${post.categoryId}');
-                debugPrint('[Handover] itemName: ${post.itemName}');
+
 
                 AppUiHelper.showBottomSheet(
                   context: context,
@@ -992,104 +935,6 @@ class _LostItemsDetailsScreenState extends State<LostItemsDetailsScreen> {
               // DEBUG
               // ==================================================
 
-              debugPrint(
-                '========== SEND ENQUIRY DEBUG ==========',
-              );
-
-              debugPrint(
-                'CURRENT USER ID       : '
-                    '${AppPreferences.getUserId()}',
-              );
-
-              debugPrint(
-                'CURRENT USER NAME     : '
-                    '${AppPreferences.getUserName()}',
-              );
-
-              debugPrint('----------------------------------------');
-
-              debugPrint(
-                'post.id               : ${post.id}',
-              );
-
-              debugPrint(
-                'post.userId            : ${post.userId}',
-              );
-
-              debugPrint(
-                'post.itemName          : ${post.itemName}',
-              );
-
-              debugPrint(
-                'RAW post.imageUrl      : ${post.imageUrl}',
-              );
-
-              debugPrint(
-                'FINAL post.imageUrl    : $_itemImageUrl',
-              );
-
-              debugPrint(
-                'post.location          : ${post.location}',
-              );
-
-              debugPrint(
-                'post.postDate          : ${post.postDate}',
-              );
-
-              debugPrint(
-                'post.description       : ${post.description}',
-              );
-
-              debugPrint(
-                'post.postType          : ${post.postType}',
-              );
-
-              debugPrint(
-                'post.status            : ${post.status}',
-              );
-
-              debugPrint('----------------------------------------');
-
-              debugPrint(
-                'widget.postId          : ${widget.postId}',
-              );
-
-              debugPrint(
-                'widget.userId          : ${widget.userId}',
-              );
-
-              debugPrint(
-                'widget.originalPostId  : '
-                    '${widget.originalPostId}',
-              );
-
-              debugPrint(
-                'widget.isLostPost      : '
-                    '${widget.isLostPost}',
-              );
-
-              debugPrint(
-                'widget.percentageMatch : '
-                    '${widget.percentageMatch}',
-              );
-
-              debugPrint('----------------------------------------');
-
-              debugPrint(
-                '_posterName            : $_posterName',
-              );
-
-              debugPrint(
-                '_posterAvatar RAW      : $_posterAvatar',
-              );
-
-              debugPrint(
-                '_posterAvatar FINAL    : $_posterAvatarUrl',
-              );
-
-              debugPrint(
-                '========================================',
-              );
 
               // ==================================================
               // SEND ENQUIRY BOTTOM SHEET

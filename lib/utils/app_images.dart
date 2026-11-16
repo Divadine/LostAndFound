@@ -156,6 +156,7 @@ class AssetImages {
   static const String notificationBackIcon = "assets/images/notificationBackIcon.svg";
   static const String notificationBackIcon1 = "assets/images/notificationBackIcon.svg";
   static const String editChat = "assets/images/editChat.svg";
+  static const String shareApp = "assets/images/share_app.svg";
 
 
 

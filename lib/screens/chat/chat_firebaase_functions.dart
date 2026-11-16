@@ -388,15 +388,6 @@ class ChatService {
       matchedPostId: matchedPostId,
     );
 
-    print(
-      '[CHAT_ID]\n'
-      'currentUserId=$cleanCurrentUserId\n'
-      'otherUserId=$cleanOtherUserId\n'
-      'postId=$cleanPostId\n'
-      'matchedPostId=${matchedPostId ?? ''}\n'
-      'enquiryId=${enquiryId ?? ''}\n'
-      'generatedRoomId=$roomId',
-    );
 
     final roomRef = _rooms.doc(roomId);
 
@@ -538,7 +529,7 @@ class ChatService {
             updateData['participants'] = participants;
 
             transaction.update(roomRef, updateData);
-            print('[CHAT_EXISTING] Using existing room: $roomId');
+
           }
 
           return roomId;

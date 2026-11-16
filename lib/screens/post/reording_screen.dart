@@ -125,10 +125,9 @@ class _AppRecorderState extends State<AppRecorder> {
                     : () async {
                         setState(() => _isSaving = true);
                         try {
-                          print("Function Called");
+
                           final a = await _service.saveRecording();
-                          print('================');
-                          print(a);
+                         ;
                         } finally {
                           if (mounted) {
                             setState(() => _isSaving = false);

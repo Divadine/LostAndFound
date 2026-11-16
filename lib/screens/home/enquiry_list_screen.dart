@@ -102,9 +102,6 @@ class _EnquiryListScreenState extends State<EnquiryListScreen> {
         return;
       }
 
-      debugPrint('[Chat] Current user: $currentUserId');
-      debugPrint('[Chat] Other user: $otherUserId');
-      debugPrint('[Chat] Enquiry sender: $otherUserId');
 
       final roomId = await ChatService.getOrCreateChatRoom(
         currentUserId: currentUserId.toString(),
@@ -173,29 +170,11 @@ class _EnquiryListScreenState extends State<EnquiryListScreen> {
       enquiryData = null;
     });
 
-    debugPrint('================ ENQUIRY LIST ================');
-    print('EnquiryListScreen postId: ${widget.postId}');
-    print('Calling: /enquiry/viewEnquiry/${widget.postId}');
+
 
     final response = await authController.viewEnquiry(
       postId: widget.postId,
     );
-
-    print('viewenquiry #############################%%%%%%%%%%%%%%%%%%^^^^^^^^');
-    print('response----------------------------------------------$response');
-    print('Response success: ${response.isSuccess}');
-    print('Response message: ${response.message}');
-    print('Enquiries count: ${response.data?.enquiriesCount}');
-
-    for (final e in response.data?.enquiries ?? []) {
-      print('Enquiry ID: ${e.enquiryId}');
-      print('Post ID: ${e.postId}');
-      print('Matched Post ID: ${e.matchedPostId}');
-      print('Enquirer: ${e.enquirerName}');
-      print('Description: ${e.description}');
-    }
-
-    print('==============================================');
 
     if (!mounted) return;
 
@@ -339,27 +318,27 @@ class _EnquiryListScreenState extends State<EnquiryListScreen> {
                     ? post!.handoverImg.map((img) => _getMediaUrl(img)).toList()
                     : (post?.images != null && post!.images.isNotEmpty ? post!.images.map((img) => _getMediaUrl(img)).toList() : []));
 
-            if (isOwnerType) {
-              debugPrint('========== HANDOVER ACTOR (EnquiryList) ==========');
-              debugPrint('userId: ${post?.userId}');
-              debugPrint('userUid: $finalUserId');
-              debugPrint('name: $finalName');
-              debugPrint('==================================================');
-
-              debugPrint('========== HANDOVER DATA ============');
-              debugPrint('description: $finalDesc');
-              debugPrint('images: $finalPhotos');
-              debugPrint('date: ${post?.handoverDate}');
-              debugPrint('handoverType: ${post?.handoverType}');
-              debugPrint('=====================================');
-
-              debugPrint('========== MATCH DATA ===============');
-              debugPrint('winnerEnquiry.matchedPostId: ${winnerEnquiry?.matchedPostId}');
-              debugPrint('winnerEnquiry.userUid: ${winnerEnquiry?.userUid}');
-              debugPrint('post.handoverUserUid: ${post?.handoverUserUid}');
-              debugPrint('matchPercentage: ${post?.handoverMatchPercentage ?? winnerEnquiry?.matchPercentage}');
-              debugPrint('=====================================');
-            }
+            // if (isOwnerType) {
+            //   debugPrint('========== HANDOVER ACTOR (EnquiryList) ==========');
+            //   debugPrint('userId: ${post?.userId}');
+            //   debugPrint('userUid: $finalUserId');
+            //   debugPrint('name: $finalName');
+            //   debugPrint('==================================================');
+            //
+            //   debugPrint('========== HANDOVER DATA ============');
+            //   debugPrint('description: $finalDesc');
+            //   debugPrint('images: $finalPhotos');
+            //   debugPrint('date: ${post?.handoverDate}');
+            //   debugPrint('handoverType: ${post?.handoverType}');
+            //   debugPrint('=====================================');
+            //
+            //   debugPrint('========== MATCH DATA ===============');
+            //   debugPrint('winnerEnquiry.matchedPostId: ${winnerEnquiry?.matchedPostId}');
+            //   debugPrint('winnerEnquiry.userUid: ${winnerEnquiry?.userUid}');
+            //   debugPrint('post.handoverUserUid: ${post?.handoverUserUid}');
+            //   debugPrint('matchPercentage: ${post?.handoverMatchPercentage ?? winnerEnquiry?.matchPercentage}');
+            //   debugPrint('=====================================');
+            // }
 
             AppUiHelper.showBottomSheet(
               context: context,
@@ -420,9 +399,6 @@ class _EnquiryListScreenState extends State<EnquiryListScreen> {
                 onTap: (isLoading || enquiryData == null)
                     ? null
                     : () async {
-                        debugPrint('[Handover] Opening ReceiveHandoverSheet from EnquiryList');
-                        debugPrint('[Handover] postId: ${widget.postId}');
-                        debugPrint('[Handover] categoryId passed: ${enquiryData?.post?.categoryId}');
 
                         await AppUiHelper.showBottomSheet(
                           context: context,

@@ -336,7 +336,6 @@ class _HandoverProofDocumentsState extends State<HandoverProofDocuments> {
             title: isSubmitting ? 'Sending...' : 'Send OTP',
             onTap: (isFormValid && !isSubmitting)
                 ? () {
-              print('[Handover] Send OTP tapped. Phone: ${_phoneFormatter.actualValue}');
               Navigator.pop(context, HandoverSubmissionData(
                 selectedImage: selectedImage!,
                 description: textController.text.trim(),

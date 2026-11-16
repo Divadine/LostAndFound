@@ -66,7 +66,6 @@ class _OtpScreenState extends State<OtpScreen> {
                       otp: otp,
                       type: 2,
                   );
-                  print(response);
                   if(response.status == 1 && response.data != null){
                     final int userId = response.data!.userId;
                     final int status = response.data!.status;

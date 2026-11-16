@@ -56,7 +56,6 @@ class AuthControllers {
       final user = response.data!;
 
       if (user.token.isNotEmpty) {
-        print('// DEBUG: SAVING TOKEN => ${user.token}'); // DEBUG // NEW
         await AppPreferences.saveToken(user.token);
       }
 
