@@ -316,13 +316,7 @@ $appLink
                               activeColor: AppColors.white,
                               activeTrackColor: AppColors.primaryColor,
                               inactiveThumbColor: AppColors.grey,
-                              // inactiveTrackCol or: Colors.grey.shade300,
                               value: isEnable,
-                              // onChanged: (e) {
-                              //   isEnable = !isEnable;
-                              //   setState(() {});
-                              // },
-
                               onChanged: _onNotificationToggle,
                             ),
                           ),

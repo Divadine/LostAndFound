@@ -238,7 +238,15 @@ class _BottomScreenState extends State<BottomScreen> {
                       spacing: 5,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        AppIconWidget(assetPath: image[index]),
+                        AppIconWidget(
+                          assetPath: image[index],
+                          height: index == 2
+                              ? (AppUtils.isTab ? 45 : 20)
+                              : null,
+                          width: index == 2
+                              ? (AppUtils.isTab ? 45 : 20)
+                              : null,
+                        ),
                         if (isSelected)
                           AppText(
                             text: labels[index],

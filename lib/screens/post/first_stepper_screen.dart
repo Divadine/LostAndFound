@@ -749,7 +749,7 @@ class _FirstStepperScreenState extends State<FirstStepperScreen> {
                         ),
                         child: AppIconWidget(
                           assetPath: AssetImages.delete,
-                          size: 10,
+                          size: AppUtils.isTab ? 20 : 10,
                           color: AppColors.red,
                         ),
                       ),

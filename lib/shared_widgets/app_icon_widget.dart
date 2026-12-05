@@ -5,6 +5,7 @@ class AppIconWidget extends StatelessWidget {
   final String assetPath;
   final double? size;
   final double? height;
+  final double? width;
   final Color? color;
   final BoxFit fit;
 
@@ -14,7 +15,7 @@ class AppIconWidget extends StatelessWidget {
     this.size,
     this.height,
     this.color,
-    this.fit = BoxFit.contain,
+    this.fit = BoxFit.contain, this.width,
   });
 
   bool get _isSvg => assetPath.toLowerCase().endsWith('.svg');
@@ -24,8 +25,8 @@ class AppIconWidget extends StatelessWidget {
     if (_isSvg) {
       return SvgPicture.asset(
         assetPath,
-        width: size,
-        height: size,
+        width: width ?? size,
+        height: height ?? size,
         fit: fit,
         colorFilter: color != null
             ? ColorFilter.mode(color!, BlendMode.srcIn)
@@ -35,7 +36,7 @@ class AppIconWidget extends StatelessWidget {
 
     return Image.asset(
       assetPath,
-      width: size,
+      width: width ?? size,
       height: height ?? size,
       fit: fit,
       color: color,

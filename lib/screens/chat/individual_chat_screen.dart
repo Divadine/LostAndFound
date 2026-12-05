@@ -3576,7 +3576,7 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
 
                 icon: AppIconWidget(
                   assetPath: AssetImages.more,
-                  size: 20,
+                  size: AppUtils.isTab ? 40 : 20,
                   color: AppColors.black,
                 ),
 

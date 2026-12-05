@@ -28,9 +28,11 @@ class AppContainer extends StatelessWidget {
         border: Border.all(color: color ?? Colors.transparent),
         borderRadius: BorderRadius.circular(14),
         color: bgColor ?? AppColors.white,
-        boxShadow: [BoxShadow(
+        boxShadow: [
+          BoxShadow(
           color: AppColors.fieldGrey,
           blurRadius: 1,
+              spreadRadius: -2,
           offset: Offset(0, 0)
         )]
       ),
